@@ -1,0 +1,94 @@
+# Reconnaissance de billets FCFA (BCEAO)
+
+Une photo de telephone en entree, la valeur du billet en sortie (`Billet de 500 F`, `Billet de 1 000 F`,
+`Billet de 2 000 F`, `Billet de 5 000 F`, `Billet de 10 000 F`), ou `Reprends la photo` si le modele
+n'est pas assez sur ou ne voit pas de billet.
+
+Tout tourne en local, sur CPU, sans connexion (aucun LLM, aucune API). Modele : MobileNetV3-Large
+pre-entraine sur ImageNet, adapte a 6 classes par transfert d'apprentissage.
+
+- Resultats chiffres : [RESULTATS.md](RESULTATS.md)
+- Explication des choix et du code : [EXPLICATIONS.md](EXPLICATIONS.md)
+
+## Installation
+
+Python 3.10 ou plus recent.
+
+```
+python -m venv .venv
+.venv\Scripts\activate            (Windows)   ou   source .venv/bin/activate   (Linux, macOS)
+pip install -r requirements.txt
+```
+
+`requirements.txt` installe la version CPU de PyTorch (plus legere).
+
+## Prediction (demo)
+
+```
+python predire.py photo.jpg
+python predire.py photo.jpg --details      affiche aussi les probabilites des 6 classes
+python predire.py photo.jpg --tta          moyenne sur 4 rotations de la photo (optionnel)
+```
+
+Le modele entraine est fourni dans `modele/mobilenet_billets.pt` (poids, liste des classes et seuil).
+
+## Interface web (bonus)
+
+```
+python app.py
+```
+
+puis ouvrir http://127.0.0.1:7860 : photo par webcam ou par fichier. L'application appelle exactement
+la meme fonction que `predire.py`.
+
+## Reentrainer
+
+Les images ne sont pas dans le depot (voir « Donnees »). Une fois `data/brut/` reconstitue :
+
+```
+python scripts/nettoyer.py          recadrages de data/sources.csv -> data/propre/
+python scripts/dedoublonner.py      signale les doublons (hachage perceptuel)
+python scripts/decouper.py          train / val / test sur les originaux (graine 42)
+python scripts/augmenter.py         variantes sur disque -> data/augmente/
+python scripts/inventaire.py        tableau classe x ensemble x type
+python entrainer.py --modele mobilenet --epoques 8
+python entrainer.py --modele cnn --epoques 12
+python evaluer.py
+```
+
+Sur Google Colab (GPU) : `notebooks/entrainement_colab.ipynb`.
+
+## Donnees (a lire)
+
+L'enonce demandait 30 photos personnelles par billet. Je ne possede pas les 5 billets et ne pouvais
+pas me les procurer avant la soutenance. Ecart assume :
+
+- **Billets** : 5 a 8 images par coupure trouvees sur le web (Google Images), soit 38 images propres
+  apres nettoyage (6 pour 500 F, 8 pour chacune des autres coupures). Une image a ete exclue (filigrane
+  impossible a retirer). Le detail image par image (type scan ou photo reelle, face, filigrane,
+  recadrage, remarque) est dans [data/sources.csv](data/sources.csv).
+- **Classe `pas_de_billet`** : photos sans billet (table, lit, sol, main vide, cahier...) a placer dans
+  `data/brut/pas_de_billet/`. Elles servent aussi de fonds pour coller les billets scannes.
+  **Etat actuel : voir RESULTATS.md** (des fonds synthetiques provisoires ont ete utilises tant que les
+  vraies photos n'etaient pas disponibles).
+- Tout le reste du volume vient de l'augmentation (collage sur fond, perspective, eclairage, usure
+  simulee, flou, compression...).
+
+Les images de billets proviennent de sites tiers : elles ne sont pas publiees ici (`data/` est dans
+`.gitignore`, sauf `data/sources.csv`). Pour reconstruire le jeu : rechercher sur Google Images des
+billets BCEAO de la serie actuelle (« billet 1000 francs CFA BCEAO » etc.), les deposer dans
+`data/brut/<classe>/` avec `<classe>` parmi `500, 1000, 2000, 5000, 10000`, puis adapter les lignes de
+`data/sources.csv` (fichier source et boite de recadrage).
+
+## Structure
+
+```
+predire.py, app.py, entrainer.py, evaluer.py   scripts principaux
+src/pretraitement.py   chargement (EXIF), redimensionnement, normalisation : partage partout
+src/donnees.py         lecture de decoupage.csv, Dataset PyTorch
+src/modeles.py         MobileNetV3 adapte + petit CNN
+src/augmentation.py    fonctions d'augmentation hors ligne
+src/decision.py        regle "Reprends la photo" et choix du seuil
+scripts/               nettoyage, dedoublonnage, decoupage, augmentation, inventaire
+resultats/             figures et metriques
+```

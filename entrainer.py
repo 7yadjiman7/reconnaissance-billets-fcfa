@@ -21,13 +21,15 @@ import torch  # noqa: E402
 from torch import nn  # noqa: E402
 from torch.utils.data import DataLoader  # noqa: E402
 
-from src.decision import calculer_probabilites, choisir_seuil  # noqa: E402
+from src.decision import choisir_seuil  # noqa: E402
 from src.donnees import DatasetBillets, lire_decoupage, poids_des_classes, selectionner  # noqa: E402
 from src.modeles import (CLASSES, creer_modele, degeler_derniers_blocs, geler_backbone,  # noqa: E402
                          passer_en_entrainement, sauver_modele)
 from src.pretraitement import transformation_entrainement, transformation_evaluation  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent
+# GPU si disponible (Google Colab), sinon CPU
+APPAREIL = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def fixer_graines(graine):
@@ -42,6 +44,7 @@ def entrainer_une_epoque(modele, chargeur, critere, optimiseur):
     passer_en_entrainement(modele)
     perte_totale, justes, total = 0.0, 0, 0
     for images, etiquettes in chargeur:
+        images, etiquettes = images.to(APPAREIL), etiquettes.to(APPAREIL)
         optimiseur.zero_grad()             # remet les gradients a zero
         sorties = modele(images)           # propagation avant
         perte = critere(sorties, etiquettes)
@@ -60,10 +63,11 @@ def evaluer_une_epoque(modele, chargeur, critere):
     perte_totale, toutes_probas, toutes_vraies = 0.0, [], []
     with torch.no_grad():
         for images, etiquettes in chargeur:
+            images, etiquettes = images.to(APPAREIL), etiquettes.to(APPAREIL)
             sorties = modele(images)
             perte_totale += critere(sorties, etiquettes).item() * len(etiquettes)
-            toutes_probas.append(torch.softmax(sorties, dim=1).numpy())
-            toutes_vraies.append(etiquettes.numpy())
+            toutes_probas.append(torch.softmax(sorties, dim=1).cpu().numpy())
+            toutes_vraies.append(etiquettes.cpu().numpy())
     probas, vraies = np.concatenate(toutes_probas), np.concatenate(toutes_vraies)
     return perte_totale / len(vraies), float((probas.argmax(1) == vraies).mean()), probas, vraies
 
@@ -155,8 +159,9 @@ def main():
     lignes = lire_decoupage(RACINE / args.decoupage)
     chargeurs, lignes_train = creer_chargeurs(lignes, args.batch, args.workers, args.limite, args.graine)
     # label_smoothing=0.1: la cible n'est plus 100 % pour la bonne classe mais 90 % + 10 % repartis
-    critere = nn.CrossEntropyLoss(weight=poids_des_classes(lignes_train), label_smoothing=0.1)
-    modele = creer_modele(args.modele)
+    critere = nn.CrossEntropyLoss(weight=poids_des_classes(lignes_train).to(APPAREIL), label_smoothing=0.1)
+    modele = creer_modele(args.modele).to(APPAREIL)
+    print(f"Appareil de calcul: {APPAREIL}")
     historique = []
 
     if args.modele == "mobilenet":
