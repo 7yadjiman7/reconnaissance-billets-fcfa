@@ -1,0 +1,9 @@
+# Donnees: images de sites tiers (droits d'auteur), non publiees
+data/*
+!data/sources.csv
+
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

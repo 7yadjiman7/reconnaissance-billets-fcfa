@@ -1,0 +1,40 @@
+fichier,classe,type,face,filigrane,remarque,source_brute,boite,garder,url
+500_01.jpg,500,photo_reelle,recto,non,billet neuf a gauche d'une photo de deux billets sur table en bois,500/images.jpg,30 70 260 475,oui,inconnue
+500_02.jpg,500,photo_reelle,recto,non,billet tres use a droite de la meme photo (meme groupe que 500_01),500/images.jpg,285 55 522 475,oui,inconnue
+500_03.jpg,500,scan,verso,oui,"photo d'une affiche; filigrane Abidjan.net et annotations (60 MM, 114 MM, TRANSVISION) retires par recadrage",500/images (1).jpg,62 42 478 268,oui,inconnue
+500_04.jpg,500,scan,recto,non,scan propre,500/images (2).jpg,5 10 596 325,oui,inconnue
+500_05.jpg,500,scan,recto,oui,"textes delcampe.net et amezdroz sous le billet, retires par recadrage",500/images (3).jpg,0 0 576 297,oui,inconnue
+500_06.jpg,500,scan,verso,non,scan propre basse resolution,500/images (4).jpg,,oui,inconnue
+1000_01.jpg,1000,scan,recto,non,scan recto+verso sur fond noir: moitie recto,1000/images.jpg,25 15 422 222,oui,inconnue
+1000_02.jpg,1000,scan,verso,non,scan recto+verso sur fond noir: moitie verso,1000/images.jpg,25 225 422 432,oui,inconnue
+1000_03.jpg,1000,scan,verso,non,petit scan verso,1000/images (1).jpg,,oui,inconnue
+1000_04.jpg,1000,scan,recto,non,scan recto+verso sur fond bleu: moitie recto,1000/images (2).jpg,25 15 365 192,oui,inconnue
+1000_05.jpg,1000,scan,verso,non,scan recto+verso sur fond bleu: moitie verso,1000/images (2).jpg,25 195 365 375,oui,inconnue
+1000_06.jpg,1000,photo_reelle,les_deux,oui,"billets uses sur liege (un verso, plusieurs rectos); logo leboncoin en bas retire par recadrage",1000/images (3).jpg,0 0 387 478,oui,inconnue
+1000_07.jpg,1000,photo_reelle,recto,oui,"plusieurs billets uses en eventail; logo leboncoin en haut retire par recadrage",1000/images (4).jpg,0 18 194 259,oui,inconnue
+1000_08.jpg,1000,scan,recto,non,"image mixte 1000/2000/5000 (racine du dossier): partie 1000",mixte/images (6).jpg,8 5 358 180,oui,inconnue
+2000_01.jpg,2000,photo_reelle,recto,non,billet tres use et dechire tenu en main,2000/images.jpg,,oui,inconnue
+2000_02.jpg,2000,scan,verso,oui,"gros plan alamy; bandeau alamy en bas retire par recadrage",2000/images (1).jpg,0 0 669 408,oui,inconnue
+2000_03.jpg,2000,photo_reelle,recto,oui,"montage de deux photos du meme billet avec bandeau SOCIETE: on ne garde que la photo de gauche",2000/images (2).jpg,82 0 372 414,oui,inconnue
+2000_04.jpg,2000,photo_reelle,recto,non,billet plie tenu en main,2000/images (3).jpg,,oui,inconnue
+2000_05.jpg,2000,photo_reelle,recto,non,billet use sur surface sombre,2000/images (4).jpg,,oui,inconnue
+2000_06.jpg,2000,scan,recto,non,scan recto+verso: moitie recto,2000/images (5).jpg,15 15 432 222,oui,inconnue
+2000_07.jpg,2000,scan,verso,non,scan recto+verso: moitie verso,2000/images (5).jpg,15 225 432 432,oui,inconnue
+2000_08.jpg,2000,scan,recto,non,"image mixte 1000/2000/5000: partie 2000",mixte/images (6).jpg,8 185 358 360,oui,inconnue
+5000_01.jpg,5000,scan,verso,non,scan propre,5000/images.jpg,,oui,inconnue
+5000_02.jpg,5000,photo_reelle,recto,non,deux billets sur feuille blanche avec stylo,5000/images (1).jpg,,oui,inconnue
+5000_03.jpg,5000,photo_reelle,recto,oui,"texte @Ortb_info sur le bord gauche du billet et bandes noires: recadrage qui coupe le bord gauche",5000/images (2).jpg,115 35 515 352,oui,inconnue
+5000_04.jpg,5000,photo_reelle,recto,non,billet neuf tenu en main,5000/images (3).jpg,,oui,inconnue
+5000_05.jpg,5000,scan,recto,oui,"photo studio fond blanc; bandeau shutterstock en bas retire par recadrage",5000/images (4).jpg,0 0 391 255,oui,inconnue
+5000_06.jpg,5000,scan,verso,oui,"photo studio alamy avec filigranes discrets repetes sur toute l'image: impossible a retirer, image exclue",5000/images (5).jpg,,non,inconnue
+5000_07.jpg,5000,scan,recto,non,"scan recto+verso Jerome Collection: moitie recto",5000/images (6).jpg,15 15 432 222,oui,inconnue
+5000_08.jpg,5000,scan,verso,oui,"scan recto+verso: moitie verso, logo Jerome Collection en bas a droite retire en coupant le bas du billet",5000/images (6).jpg,15 225 432 381,oui,inconnue
+5000_09.jpg,5000,scan,recto,oui,"image mixte 1000/2000/5000: partie 5000, logo cgb.fr retire en coupant le bas du billet",mixte/images (6).jpg,8 365 358 521,oui,inconnue
+10000_01.jpg,10000,scan,recto,non,scan recto+verso: moitie recto,10000/images.jpg,25 15 422 222,oui,inconnue
+10000_02.jpg,10000,scan,verso,non,scan recto+verso: moitie verso,10000/images.jpg,25 225 422 432,oui,inconnue
+10000_03.jpg,10000,photo_reelle,recto,non,"liasse de billets dans les mains, peu lisible",10000/images (1).jpg,,oui,inconnue
+10000_04.jpg,10000,photo_reelle,verso,non,billet tenu en main (partie droite du verso),10000/images (2).jpg,,oui,inconnue
+10000_05.jpg,10000,photo_reelle,recto,oui,"capture de video avec heure 09H07 incrustee: recadrage sous le texte",10000/images (3).jpg,0 230 335 597,oui,inconnue
+10000_06.jpg,10000,photo_reelle,verso,non,deux billets sur feuille blanche avec crayon,10000/images (4).jpg,,oui,inconnue
+10000_07.jpg,10000,photo_reelle,verso,non,"trois billets uses, seule la partie droite (signatures, transvision) est visible",10000/images (5).jpg,,oui,inconnue
+10000_08.jpg,10000,scan,recto,non,petit scan,10000/téléchargement.jpg,,oui,inconnue
