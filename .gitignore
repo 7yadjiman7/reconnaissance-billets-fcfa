@@ -7,3 +7,6 @@ data/*
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Archive pour Colab (images tierces et photos personnelles)
+*.zip

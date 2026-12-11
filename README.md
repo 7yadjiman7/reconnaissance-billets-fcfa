@@ -51,6 +51,7 @@ python scripts/dedoublonner.py      signale les doublons (hachage perceptuel)
 python scripts/decouper.py          train / val / test sur les originaux (graine 42)
 python scripts/augmenter.py         variantes sur disque -> data/augmente/
 python scripts/inventaire.py        tableau classe x ensemble x type
+python scripts/preparer_zip_colab.py --avec_code   archive data_colab.zip pour Colab (a ne pas publier)
 python entrainer.py --modele mobilenet --epoques 8
 python entrainer.py --modele cnn --epoques 12
 python evaluer.py
@@ -69,9 +70,10 @@ pas me les procurer avant la soutenance. Ecart assume :
   recadrage, remarque) est dans [data/sources.csv](data/sources.csv).
 - **Classe `pas_de_billet`** : deux sortes d'images.
   - Photos sans billet (table, lit, sol, mains, cahier, tickets, tissus...), dans `data/brut/pas_de_billet/` :
-    57 images web apres nettoyage, plus des photos de telephone (reconnues par leur EXIF). Elles servent
+    57 images web apres nettoyage, plus 20 photos de telephone prises par le candidat (transmises par
+    WhatsApp, qui efface l'EXIF : leur origine est declaree dans `data/sources.csv`). Elles servent
     aussi de fonds pour coller les billets scannes.
-  - Billets d'autres monnaies et pieces (type `autre_billet`, 27 images : euros, dollars, rands, BEAC),
+  - Billets d'autres monnaies et pieces (type `autre_billet`, 27 images : euros, dollars, rands, BEAC d'Afrique centrale),
     exemples negatifs qui ne servent **jamais** de fonds. Deux billets BCEAO de l'ancienne serie ont ete
     exclus (trop proches des billets actuels).
   Toutes les decisions (reclassement, recadrage de filigrane, exclusion, doublon) sont dans `data/sources.csv`.
