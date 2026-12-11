@@ -1,100 +1,100 @@
-fichier,classe,type,face,filigrane,remarque,source_brute,boite,garder,url,collage
-500_01.jpg,500,photo_reelle,recto,non,billet neuf a gauche d'une photo de deux billets sur table en bois,500/images.jpg,30 70 260 475,oui,inconnue,non
-500_02.jpg,500,photo_reelle,recto,non,billet tres use a droite de la meme photo (meme groupe que 500_01),500/images.jpg,285 55 522 475,oui,inconnue,non
-500_03.jpg,500,scan,verso,oui,"photo d'une affiche; filigrane Abidjan.net et annotations (60 MM, 114 MM, TRANSVISION) retires par recadrage",500/images (1).jpg,62 42 478 268,oui,inconnue,oui
-500_04.jpg,500,scan,recto,non,scan propre,500/images (2).jpg,5 10 596 325,oui,inconnue,oui
-500_05.jpg,500,scan,recto,oui,"textes delcampe.net et amezdroz sous le billet, retires par recadrage",500/images (3).jpg,0 0 576 297,oui,inconnue,oui
-500_06.jpg,500,scan,verso,non,scan propre basse resolution,500/images (4).jpg,,oui,inconnue,oui
-1000_01.jpg,1000,scan,recto,non,scan recto+verso sur fond noir: moitie recto,1000/images.jpg,25 15 422 222,oui,inconnue,oui
-1000_02.jpg,1000,scan,verso,non,scan recto+verso sur fond noir: moitie verso,1000/images.jpg,25 225 422 432,oui,inconnue,oui
-1000_03.jpg,1000,scan,verso,non,petit scan verso,1000/images (1).jpg,,oui,inconnue,oui
-1000_04.jpg,1000,scan,recto,non,scan recto+verso sur fond bleu: moitie recto,1000/images (2).jpg,25 15 365 192,oui,inconnue,oui
-1000_05.jpg,1000,scan,verso,non,scan recto+verso sur fond bleu: moitie verso,1000/images (2).jpg,25 195 365 375,oui,inconnue,oui
-1000_06.jpg,1000,photo_reelle,les_deux,oui,"billets uses sur liege (un verso, plusieurs rectos); logo leboncoin en bas retire par recadrage",1000/images (3).jpg,0 0 387 478,oui,inconnue,non
-1000_07.jpg,1000,photo_reelle,recto,oui,plusieurs billets uses en eventail; logo leboncoin en haut retire par recadrage,1000/images (4).jpg,0 18 194 259,oui,inconnue,non
-1000_08.jpg,1000,scan,recto,non,image mixte 1000/2000/5000 (racine du dossier): partie 1000,mixte/images (6).jpg,8 5 358 180,oui,inconnue,oui
-2000_01.jpg,2000,photo_reelle,recto,non,billet tres use et dechire tenu en main,2000/images.jpg,,oui,inconnue,non
-2000_02.jpg,2000,scan,verso,oui,gros plan alamy; bandeau alamy en bas retire par recadrage,2000/images (1).jpg,0 0 669 408,oui,inconnue,oui
-2000_03.jpg,2000,photo_reelle,recto,oui,montage de deux photos du meme billet avec bandeau SOCIETE: on ne garde que la photo de gauche,2000/images (2).jpg,82 0 372 414,oui,inconnue,non
-2000_04.jpg,2000,photo_reelle,recto,non,billet plie tenu en main,2000/images (3).jpg,,oui,inconnue,non
-2000_05.jpg,2000,photo_reelle,recto,non,billet use sur surface sombre,2000/images (4).jpg,,oui,inconnue,non
-2000_06.jpg,2000,scan,recto,non,scan recto+verso: moitie recto,2000/images (5).jpg,15 15 432 222,oui,inconnue,oui
-2000_07.jpg,2000,scan,verso,non,scan recto+verso: moitie verso,2000/images (5).jpg,15 225 432 432,oui,inconnue,oui
-2000_08.jpg,2000,scan,recto,non,image mixte 1000/2000/5000: partie 2000,mixte/images (6).jpg,8 185 358 360,oui,inconnue,oui
-5000_01.jpg,5000,scan,verso,non,scan propre,5000/images.jpg,,oui,inconnue,oui
-5000_02.jpg,5000,photo_reelle,recto,non,deux billets sur feuille blanche avec stylo,5000/images (1).jpg,,oui,inconnue,non
-5000_03.jpg,5000,photo_reelle,recto,oui,texte @Ortb_info sur le bord gauche du billet et bandes noires: recadrage qui coupe le bord gauche,5000/images (2).jpg,115 35 515 352,oui,inconnue,non
-5000_04.jpg,5000,photo_reelle,recto,non,billet neuf tenu en main,5000/images (3).jpg,,oui,inconnue,non
-5000_05.jpg,5000,scan,recto,oui,photo studio fond blanc; bandeau shutterstock en bas retire par recadrage,5000/images (4).jpg,0 0 391 255,oui,inconnue,oui
-5000_06.jpg,5000,scan,verso,oui,"photo studio alamy avec filigranes discrets repetes sur toute l'image: impossible a retirer, image exclue",5000/images (5).jpg,,non,inconnue,oui
-5000_07.jpg,5000,scan,recto,non,scan recto+verso Jerome Collection: moitie recto,5000/images (6).jpg,15 15 432 222,oui,inconnue,oui
-5000_08.jpg,5000,scan,verso,oui,"scan recto+verso: moitie verso, logo Jerome Collection en bas a droite retire en coupant le bas du billet",5000/images (6).jpg,15 225 432 381,oui,inconnue,oui
-5000_09.jpg,5000,scan,recto,oui,"image mixte 1000/2000/5000: partie 5000, logo cgb.fr retire en coupant le bas du billet",mixte/images (6).jpg,8 365 358 521,oui,inconnue,oui
-10000_01.jpg,10000,scan,recto,non,scan recto+verso: moitie recto,10000/images.jpg,25 15 422 222,oui,inconnue,oui
-10000_02.jpg,10000,scan,verso,non,scan recto+verso: moitie verso,10000/images.jpg,25 225 422 432,oui,inconnue,oui
-10000_03.jpg,10000,photo_reelle,recto,non,"liasse de billets dans les mains, peu lisible",10000/images (1).jpg,,oui,inconnue,non
-10000_04.jpg,10000,photo_reelle,verso,non,billet tenu en main (partie droite du verso),10000/images (2).jpg,,oui,inconnue,non
-10000_05.jpg,10000,photo_reelle,recto,oui,capture de video avec heure 09H07 incrustee: recadrage sous le texte,10000/images (3).jpg,0 230 335 597,oui,inconnue,non
-10000_06.jpg,10000,photo_reelle,verso,non,deux billets sur feuille blanche avec crayon,10000/images (4).jpg,,oui,inconnue,non
-10000_07.jpg,10000,photo_reelle,verso,non,"trois billets uses, seule la partie droite (signatures, transvision) est visible",10000/images (5).jpg,,oui,inconnue,non
-10000_08.jpg,10000,scan,recto,non,petit scan,10000/téléchargement.jpg,,oui,inconnue,oui
-pdb_images_14.jpg,pas_de_billet,photo_web,-,oui,"texte 'Photographie : Tiez-breiz' sous la photo, retire par recadrage",pas_de_billet/images (14).jpg,0 0 545 330,oui,inconnue,non
-pdb_images_31.jpg,pas_de_billet,photo_web,-,oui,texte incruste 'Tresses et Beautes Africaines' en bas a droite: on garde les deux premieres rangees,pas_de_billet/images (31).jpg,0 0 497 408,oui,inconnue,non
-pdb_images_37.jpg,pas_de_billet,photo_web,-,oui,bandeau shutterstock en bas retire par recadrage,pas_de_billet/images (37).jpg,0 0 346 258,oui,inconnue,non
-pdb_images_42.jpg,pas_de_billet,photo_web,-,oui,bandeau shutterstock en bas retire par recadrage,pas_de_billet/images (42).jpg,0 0 389 258,oui,inconnue,non
-pdb_images_50.jpg,pas_de_billet,photo_web,-,oui,bandeau shutterstock en bas retire par recadrage,pas_de_billet/images (50).jpg,0 0 613 255,oui,inconnue,non
-pdb_images_49.jpg,pas_de_billet,photo_web,-,non,"doublon exact de images (47).jpg (phash distance 0); la 47 etait en test et la 49 en train: fuite, image exclue",pas_de_billet/images (49).jpg,,non,inconnue,non
-autre_pdb_images_72.jpg,pas_de_billet,autre_billet,-,non,billet de 500 F BEAC (Afrique centrale) partiellement visible et pieces CEMAC: pas un billet BCEAO; garde comme negatif autre_billet (le plus proche des billets BCEAO),pas_de_billet/images (72).jpg,,oui,inconnue,non
-autre_pdb_images_51.jpg,pas_de_billet,autre_billet,-,oui,billets en euros et pieces dans les mains; bandeau shutterstock retire,pas_de_billet/images (51).jpg,0 0 389 258,oui,inconnue,non
-autre_pdb_images_52.jpg,pas_de_billet,autre_billet,-,oui,"dessin d'un portefeuille avec dollars, fond blanc; bandeau shutterstock retire",pas_de_billet/images (52).jpg,0 0 465 258,oui,inconnue,oui
-autre_pdb_images_53.jpg,pas_de_billet,autre_billet,-,non,porte-cartes avec billets,pas_de_billet/images (53).jpg,,oui,inconnue,non
-autre_pdb_images_54.jpg,pas_de_billet,autre_billet,-,oui,"euros dans une assiette: filigranes alamy repetes sur toute l'image, exclue",pas_de_billet/images (54).jpg,,non,inconnue,non
-autre_pdb_images_62.jpg,pas_de_billet,autre_billet,-,non,calculatrice et billets,pas_de_billet/images (62).jpg,,oui,inconnue,non
-autre_pdb_images_63.jpg,pas_de_billet,autre_billet,-,non,telephone pose sur des billets,pas_de_billet/images (63).jpg,,oui,inconnue,non
-autre_pdb_images_64.jpg,pas_de_billet,autre_billet,-,oui,telephone sur des dollars; bandeau shutterstock retire,pas_de_billet/images (64).jpg,0 0 389 258,oui,inconnue,non
-autre_pdb_images_65.jpg,pas_de_billet,autre_billet,-,non,"illustration telephone et dollars, fond blanc",pas_de_billet/images (65).jpg,,oui,inconnue,oui
-autre_pdb_images_66.jpg,pas_de_billet,autre_billet,-,oui,"homme avec telephone et icones dollar dessinees: aucun billet ni piece, ni vrai fond; exclue",pas_de_billet/images (66).jpg,0 0 389 258,non,inconnue,non
-autre_pdb_images_67.jpg,pas_de_billet,autre_billet,-,oui,pieces de monnaie etrangeres; bandeau shutterstock retire,pas_de_billet/images (67).jpg,0 0 389 258,oui,inconnue,non
-autre_pdb_images_68.jpg,pas_de_billet,autre_billet,-,non,tas de pieces,pas_de_billet/images (68).jpg,,oui,inconnue,non
-autre_pdb_images_69.jpg,pas_de_billet,autre_billet,-,non,pieces sur fond gris,pas_de_billet/images (69).jpg,,oui,inconnue,non
-autre_pdb_images_70.jpg,pas_de_billet,autre_billet,-,non,tas de pieces,pas_de_billet/images (70).jpg,,oui,inconnue,non
-autre_pdb_images_71.jpg,pas_de_billet,autre_billet,-,oui,"euros en eventail: filigranes alamy repetes sur toute l'image, exclue",pas_de_billet/images (71).jpg,,non,inconnue,non
-autre_pdb_images_73.jpg,pas_de_billet,autre_billet,-,non,pieces (dont pieces FCFA),pas_de_billet/images (73).jpg,,oui,inconnue,non
-autre_images_1.jpg,pas_de_billet,autre_billet,-,non,billet de 100 dollars tenu en main,pas_de_billet/autres_billets/images (1).jpg,,oui,inconnue,non
-autre_images_2.jpg,pas_de_billet,autre_billet,-,non,planche de billets en dollars sur fond blanc,pas_de_billet/autres_billets/images (2).jpg,,oui,inconnue,oui
-autre_images_3.jpg,pas_de_billet,autre_billet,-,non,billet de 1 dollar dechire,pas_de_billet/autres_billets/images (3).jpg,,oui,inconnue,non
-autre_images_4.jpg,pas_de_billet,autre_billet,-,oui,dollars en vrac; bandeau shutterstock retire,pas_de_billet/autres_billets/images (4).jpg,0 0 389 258,oui,inconnue,non
-autre_images_5.jpg,pas_de_billet,autre_billet,-,non,euros en vrac,pas_de_billet/autres_billets/images (5).jpg,,oui,inconnue,non
-autre_images_6.jpg,pas_de_billet,autre_billet,-,oui,billets et pieces en euros factices (specimen) sur fond blanc; logo 123montessori.fr retire,pas_de_billet/autres_billets/images (6).jpg,0 0 447 395,oui,inconnue,oui
-autre_images_7.jpg,pas_de_billet,autre_billet,-,oui,euros en vrac; bandeau shutterstock retire,pas_de_billet/autres_billets/images (7).jpg,0 0 389 258,oui,inconnue,non
-autre_images_8.jpg,pas_de_billet,autre_billet,-,oui,euros en vrac; bandeau shutterstock retire,pas_de_billet/autres_billets/images (8).jpg,0 0 389 258,oui,inconnue,non
-autre_images_9.jpg,pas_de_billet,autre_billet,-,oui,"billet de 100 euros: grand filigrane shutterstock au centre du billet, exclue",pas_de_billet/autres_billets/images (9).jpg,,non,inconnue,non
-autre_images_10.jpg,pas_de_billet,autre_billet,-,oui,euros en vrac; bandeau shutterstock retire,pas_de_billet/autres_billets/images (10).jpg,0 0 389 258,oui,inconnue,non
-autre_images_11.jpg,pas_de_billet,autre_billet,-,non,billets sud-africains (rand),pas_de_billet/autres_billets/images (11).jpg,,oui,inconnue,non
-autre_images_12.jpg,pas_de_billet,autre_billet,-,non,"billet de 100 F BCEAO ANCIENNE serie: trop proche des billets BCEAO pour servir de negatif, exclue",pas_de_billet/autres_billets/images (12).jpg,,non,inconnue,non
-autre_images_13.jpg,pas_de_billet,autre_billet,-,non,"billet de 1000 F BCEAO ANCIENNE serie: trop proche des billets BCEAO pour servir de negatif, exclue",pas_de_billet/autres_billets/images (13).jpg,,non,inconnue,non
-autre_images_14.jpg,pas_de_billet,autre_billet,-,oui,"500 F BEAC (Republique populaire du Congo), ancienne serie, recto+verso; logo Jerome Collection retire en coupant le bas",pas_de_billet/autres_billets/images (14).jpg,0 0 225 192,oui,inconnue,oui
-autre_images_15.jpg,pas_de_billet,autre_billet,-,non,billets BEAC (Afrique centrale) serie actuelle tenus en main,pas_de_billet/autres_billets/images (15).jpg,,oui,inconnue,non
-autre_images_74.jpg,pas_de_billet,autre_billet,-,non,billets en dollars disposes sur fond blanc,pas_de_billet/autres_billets/images (74).jpg,,oui,inconnue,oui
-autre_images.jpg,pas_de_billet,autre_billet,-,oui,liasse de dollars dans les mains; bandeau shutterstock retire,pas_de_billet/autres_billets/images.jpg,0 0 389 258,oui,inconnue,non
-pdb_WhatsApp_Image_2026_12_09_at_00_35_25.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-09 at 00.35.25.jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_22_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.22 (1).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_22.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.22.jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_23_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.23 (1).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_23_2.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat; doublon exact de 08.48.23 (1) (phash distance 0), exclue",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.23 (2).jpeg,,non,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_23_3.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.23 (3).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_23.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.23.jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_24_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.24 (1).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_24.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.24.jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_25_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.25 (1).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_25.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.25.jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_26_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.26 (1).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_26_2.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.26 (2).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_26.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.26.jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_27_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27 (1).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_27_2.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27 (2).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_27_3.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27 (3).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_27_4.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27 (4).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_27.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27.jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_28_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.28 (1).jpeg,,oui,photo du candidat,non
-pdb_WhatsApp_Image_2026_12_11_at_08_48_28.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.28.jpeg,,oui,photo du candidat,non
+fichier,classe,type,face,filigrane,remarque,source_brute,boite,garder,url,collage,ensemble_force
+500_01.jpg,500,photo_reelle,recto,non,billet neuf a gauche d'une photo de deux billets sur table en bois,500/images.jpg,30 70 260 475,oui,inconnue,non,
+500_02.jpg,500,photo_reelle,recto,non,billet tres use a droite de la meme photo (meme groupe que 500_01),500/images.jpg,285 55 522 475,oui,inconnue,non,
+500_03.jpg,500,scan,verso,oui,"photo d'une affiche; filigrane Abidjan.net et annotations (60 MM, 114 MM, TRANSVISION) retires par recadrage",500/images (1).jpg,62 42 478 268,oui,inconnue,oui,
+500_04.jpg,500,scan,recto,non,scan propre,500/images (2).jpg,5 10 596 325,oui,inconnue,oui,
+500_05.jpg,500,scan,recto,oui,"textes delcampe.net et amezdroz sous le billet, retires par recadrage",500/images (3).jpg,0 0 576 297,oui,inconnue,oui,
+500_06.jpg,500,scan,verso,non,scan propre basse resolution,500/images (4).jpg,,oui,inconnue,oui,
+1000_01.jpg,1000,scan,recto,non,scan recto+verso sur fond noir: moitie recto,1000/images.jpg,25 15 422 222,oui,inconnue,oui,
+1000_02.jpg,1000,scan,verso,non,scan recto+verso sur fond noir: moitie verso,1000/images.jpg,25 225 422 432,oui,inconnue,oui,
+1000_03.jpg,1000,scan,verso,non,petit scan verso,1000/images (1).jpg,,oui,inconnue,oui,
+1000_04.jpg,1000,scan,recto,non,scan recto+verso sur fond bleu: moitie recto,1000/images (2).jpg,25 15 365 192,oui,inconnue,oui,
+1000_05.jpg,1000,scan,verso,non,scan recto+verso sur fond bleu: moitie verso,1000/images (2).jpg,25 195 365 375,oui,inconnue,oui,
+1000_06.jpg,1000,photo_reelle,les_deux,oui,"billets uses sur liege (un verso, plusieurs rectos); logo leboncoin en bas retire par recadrage",1000/images (3).jpg,0 0 387 478,oui,inconnue,non,
+1000_07.jpg,1000,photo_reelle,recto,oui,plusieurs billets uses en eventail; logo leboncoin en haut retire par recadrage,1000/images (4).jpg,0 18 194 259,oui,inconnue,non,
+1000_08.jpg,1000,scan,recto,non,image mixte 1000/2000/5000 (racine du dossier): partie 1000,mixte/images (6).jpg,8 5 358 180,oui,inconnue,oui,
+2000_01.jpg,2000,photo_reelle,recto,non,billet tres use et dechire tenu en main,2000/images.jpg,,oui,inconnue,non,
+2000_02.jpg,2000,scan,verso,oui,gros plan alamy; bandeau alamy en bas retire par recadrage,2000/images (1).jpg,0 0 669 408,oui,inconnue,oui,
+2000_03.jpg,2000,photo_reelle,recto,oui,montage de deux photos du meme billet avec bandeau SOCIETE: on ne garde que la photo de gauche,2000/images (2).jpg,82 0 372 414,oui,inconnue,non,
+2000_04.jpg,2000,photo_reelle,recto,non,billet plie tenu en main,2000/images (3).jpg,,oui,inconnue,non,
+2000_05.jpg,2000,photo_reelle,recto,non,billet use sur surface sombre,2000/images (4).jpg,,oui,inconnue,non,
+2000_06.jpg,2000,scan,recto,non,scan recto+verso: moitie recto,2000/images (5).jpg,15 15 432 222,oui,inconnue,oui,
+2000_07.jpg,2000,scan,verso,non,scan recto+verso: moitie verso,2000/images (5).jpg,15 225 432 432,oui,inconnue,oui,
+2000_08.jpg,2000,scan,recto,non,image mixte 1000/2000/5000: partie 2000,mixte/images (6).jpg,8 185 358 360,oui,inconnue,oui,
+5000_01.jpg,5000,scan,verso,non,scan propre,5000/images.jpg,,oui,inconnue,oui,
+5000_02.jpg,5000,photo_reelle,recto,non,deux billets sur feuille blanche avec stylo,5000/images (1).jpg,,oui,inconnue,non,
+5000_03.jpg,5000,photo_reelle,recto,oui,texte @Ortb_info sur le bord gauche du billet et bandes noires: recadrage qui coupe le bord gauche,5000/images (2).jpg,115 35 515 352,oui,inconnue,non,
+5000_04.jpg,5000,photo_reelle,recto,non,billet neuf tenu en main,5000/images (3).jpg,,oui,inconnue,non,
+5000_05.jpg,5000,scan,recto,oui,photo studio fond blanc; bandeau shutterstock en bas retire par recadrage,5000/images (4).jpg,0 0 391 255,oui,inconnue,oui,
+5000_06.jpg,5000,scan,verso,oui,"photo studio alamy avec filigranes discrets repetes sur toute l'image: impossible a retirer, image exclue",5000/images (5).jpg,,non,inconnue,oui,
+5000_07.jpg,5000,scan,recto,non,scan recto+verso Jerome Collection: moitie recto,5000/images (6).jpg,15 15 432 222,oui,inconnue,oui,
+5000_08.jpg,5000,scan,verso,oui,"scan recto+verso: moitie verso, logo Jerome Collection en bas a droite retire en coupant le bas du billet",5000/images (6).jpg,15 225 432 381,oui,inconnue,oui,
+5000_09.jpg,5000,scan,recto,oui,"image mixte 1000/2000/5000: partie 5000, logo cgb.fr retire en coupant le bas du billet",mixte/images (6).jpg,8 365 358 521,oui,inconnue,oui,
+10000_01.jpg,10000,scan,recto,non,scan recto+verso: moitie recto,10000/images.jpg,25 15 422 222,oui,inconnue,oui,
+10000_02.jpg,10000,scan,verso,non,scan recto+verso: moitie verso,10000/images.jpg,25 225 422 432,oui,inconnue,oui,
+10000_03.jpg,10000,photo_reelle,recto,non,"liasse de billets dans les mains, peu lisible",10000/images (1).jpg,,oui,inconnue,non,
+10000_04.jpg,10000,photo_reelle,verso,non,billet tenu en main (partie droite du verso),10000/images (2).jpg,,oui,inconnue,non,
+10000_05.jpg,10000,photo_reelle,recto,oui,capture de video avec heure 09H07 incrustee: recadrage sous le texte,10000/images (3).jpg,0 230 335 597,oui,inconnue,non,
+10000_06.jpg,10000,photo_reelle,verso,non,deux billets sur feuille blanche avec crayon,10000/images (4).jpg,,oui,inconnue,non,
+10000_07.jpg,10000,photo_reelle,verso,non,"trois billets uses, seule la partie droite (signatures, transvision) est visible",10000/images (5).jpg,,oui,inconnue,non,
+10000_08.jpg,10000,scan,recto,non,petit scan,10000/téléchargement.jpg,,oui,inconnue,oui,
+pdb_images_14.jpg,pas_de_billet,photo_web,-,oui,"texte 'Photographie : Tiez-breiz' sous la photo, retire par recadrage",pas_de_billet/images (14).jpg,0 0 545 330,oui,inconnue,non,
+pdb_images_31.jpg,pas_de_billet,photo_web,-,oui,texte incruste 'Tresses et Beautes Africaines' en bas a droite: on garde les deux premieres rangees,pas_de_billet/images (31).jpg,0 0 497 408,oui,inconnue,non,
+pdb_images_37.jpg,pas_de_billet,photo_web,-,oui,bandeau shutterstock en bas retire par recadrage,pas_de_billet/images (37).jpg,0 0 346 258,oui,inconnue,non,
+pdb_images_42.jpg,pas_de_billet,photo_web,-,oui,bandeau shutterstock en bas retire par recadrage,pas_de_billet/images (42).jpg,0 0 389 258,oui,inconnue,non,
+pdb_images_50.jpg,pas_de_billet,photo_web,-,oui,bandeau shutterstock en bas retire par recadrage,pas_de_billet/images (50).jpg,0 0 613 255,oui,inconnue,non,
+pdb_images_49.jpg,pas_de_billet,photo_web,-,non,"doublon exact de images (47).jpg (phash distance 0); la 47 etait en test et la 49 en train: fuite, image exclue",pas_de_billet/images (49).jpg,,non,inconnue,non,
+autre_pdb_images_72.jpg,pas_de_billet,autre_billet,-,non,billet de 500 F BEAC (Afrique centrale) partiellement visible et pieces CEMAC: pas un billet BCEAO; garde comme negatif autre_billet (le plus proche des billets BCEAO); forcee en train: seul moyen d'avoir plus d'un billet BEAC a l'entrainement,pas_de_billet/images (72).jpg,,oui,inconnue,non,train
+autre_pdb_images_51.jpg,pas_de_billet,autre_billet,-,oui,billets en euros et pieces dans les mains; bandeau shutterstock retire,pas_de_billet/images (51).jpg,0 0 389 258,oui,inconnue,non,
+autre_pdb_images_52.jpg,pas_de_billet,autre_billet,-,oui,"dessin d'un portefeuille avec dollars, fond blanc; bandeau shutterstock retire",pas_de_billet/images (52).jpg,0 0 465 258,oui,inconnue,oui,
+autre_pdb_images_53.jpg,pas_de_billet,autre_billet,-,non,porte-cartes avec billets,pas_de_billet/images (53).jpg,,oui,inconnue,non,
+autre_pdb_images_54.jpg,pas_de_billet,autre_billet,-,oui,"euros dans une assiette: filigranes alamy repetes sur toute l'image, exclue",pas_de_billet/images (54).jpg,,non,inconnue,non,
+autre_pdb_images_62.jpg,pas_de_billet,autre_billet,-,non,calculatrice et billets,pas_de_billet/images (62).jpg,,oui,inconnue,non,
+autre_pdb_images_63.jpg,pas_de_billet,autre_billet,-,non,telephone pose sur des billets,pas_de_billet/images (63).jpg,,oui,inconnue,non,
+autre_pdb_images_64.jpg,pas_de_billet,autre_billet,-,oui,telephone sur des dollars; bandeau shutterstock retire,pas_de_billet/images (64).jpg,0 0 389 258,oui,inconnue,non,
+autre_pdb_images_65.jpg,pas_de_billet,autre_billet,-,non,"illustration telephone et dollars, fond blanc",pas_de_billet/images (65).jpg,,oui,inconnue,oui,
+autre_pdb_images_66.jpg,pas_de_billet,autre_billet,-,oui,"homme avec telephone et icones dollar dessinees: aucun billet ni piece, ni vrai fond; exclue",pas_de_billet/images (66).jpg,0 0 389 258,non,inconnue,non,
+autre_pdb_images_67.jpg,pas_de_billet,autre_billet,-,oui,pieces de monnaie etrangeres; bandeau shutterstock retire,pas_de_billet/images (67).jpg,0 0 389 258,oui,inconnue,non,
+autre_pdb_images_68.jpg,pas_de_billet,autre_billet,-,non,tas de pieces,pas_de_billet/images (68).jpg,,oui,inconnue,non,
+autre_pdb_images_69.jpg,pas_de_billet,autre_billet,-,non,pieces sur fond gris,pas_de_billet/images (69).jpg,,oui,inconnue,non,
+autre_pdb_images_70.jpg,pas_de_billet,autre_billet,-,non,tas de pieces,pas_de_billet/images (70).jpg,,oui,inconnue,non,
+autre_pdb_images_71.jpg,pas_de_billet,autre_billet,-,oui,"euros en eventail: filigranes alamy repetes sur toute l'image, exclue",pas_de_billet/images (71).jpg,,non,inconnue,non,
+autre_pdb_images_73.jpg,pas_de_billet,autre_billet,-,non,pieces (dont pieces FCFA),pas_de_billet/images (73).jpg,,oui,inconnue,non,
+autre_images_1.jpg,pas_de_billet,autre_billet,-,non,billet de 100 dollars tenu en main,pas_de_billet/autres_billets/images (1).jpg,,oui,inconnue,non,
+autre_images_2.jpg,pas_de_billet,autre_billet,-,non,planche de billets en dollars sur fond blanc,pas_de_billet/autres_billets/images (2).jpg,,oui,inconnue,oui,
+autre_images_3.jpg,pas_de_billet,autre_billet,-,non,billet de 1 dollar dechire,pas_de_billet/autres_billets/images (3).jpg,,oui,inconnue,non,
+autre_images_4.jpg,pas_de_billet,autre_billet,-,oui,dollars en vrac; bandeau shutterstock retire,pas_de_billet/autres_billets/images (4).jpg,0 0 389 258,oui,inconnue,non,
+autre_images_5.jpg,pas_de_billet,autre_billet,-,non,euros en vrac,pas_de_billet/autres_billets/images (5).jpg,,oui,inconnue,non,
+autre_images_6.jpg,pas_de_billet,autre_billet,-,oui,billets et pieces en euros factices (specimen) sur fond blanc; logo 123montessori.fr retire,pas_de_billet/autres_billets/images (6).jpg,0 0 447 395,oui,inconnue,oui,
+autre_images_7.jpg,pas_de_billet,autre_billet,-,oui,euros en vrac; bandeau shutterstock retire,pas_de_billet/autres_billets/images (7).jpg,0 0 389 258,oui,inconnue,non,
+autre_images_8.jpg,pas_de_billet,autre_billet,-,oui,euros en vrac; bandeau shutterstock retire,pas_de_billet/autres_billets/images (8).jpg,0 0 389 258,oui,inconnue,non,
+autre_images_9.jpg,pas_de_billet,autre_billet,-,oui,"billet de 100 euros: grand filigrane shutterstock au centre du billet, exclue",pas_de_billet/autres_billets/images (9).jpg,,non,inconnue,non,
+autre_images_10.jpg,pas_de_billet,autre_billet,-,oui,euros en vrac; bandeau shutterstock retire,pas_de_billet/autres_billets/images (10).jpg,0 0 389 258,oui,inconnue,non,
+autre_images_11.jpg,pas_de_billet,autre_billet,-,non,billets sud-africains (rand),pas_de_billet/autres_billets/images (11).jpg,,oui,inconnue,non,
+autre_images_12.jpg,pas_de_billet,autre_billet,-,non,"billet de 100 F BCEAO ANCIENNE serie: trop proche des billets BCEAO pour servir de negatif, exclue",pas_de_billet/autres_billets/images (12).jpg,,non,inconnue,non,
+autre_images_13.jpg,pas_de_billet,autre_billet,-,non,"billet de 1000 F BCEAO ANCIENNE serie: trop proche des billets BCEAO pour servir de negatif, exclue",pas_de_billet/autres_billets/images (13).jpg,,non,inconnue,non,
+autre_images_14.jpg,pas_de_billet,autre_billet,-,oui,"500 F BEAC (Republique populaire du Congo), ancienne serie, recto+verso; logo Jerome Collection retire en coupant le bas; forcee en test: billet BEAC jamais vu, pour mesurer la confusion BEAC/BCEAO",pas_de_billet/autres_billets/images (14).jpg,0 0 225 192,oui,inconnue,oui,test
+autre_images_15.jpg,pas_de_billet,autre_billet,-,non,billets BEAC (Afrique centrale) serie actuelle tenus en main,pas_de_billet/autres_billets/images (15).jpg,,oui,inconnue,non,
+autre_images_74.jpg,pas_de_billet,autre_billet,-,non,billets en dollars disposes sur fond blanc,pas_de_billet/autres_billets/images (74).jpg,,oui,inconnue,oui,
+autre_images.jpg,pas_de_billet,autre_billet,-,oui,liasse de dollars dans les mains; bandeau shutterstock retire,pas_de_billet/autres_billets/images.jpg,0 0 389 258,oui,inconnue,non,
+pdb_WhatsApp_Image_2026_12_09_at_00_35_25.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat; photo d'ecran ou l'on voit une autre personne en visioconference: exclue (vie privee)",pas_de_billet/WhatsApp Image 2026-12-09 at 00.35.25.jpeg,,non,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_22_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.22 (1).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_22.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.22.jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_23_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.23 (1).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_23_2.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat; doublon exact de 08.48.23 (1) (phash distance 0), exclue",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.23 (2).jpeg,,non,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_23_3.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.23 (3).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_23.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.23.jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_24_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.24 (1).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_24.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.24.jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_25_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.25 (1).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_25.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.25.jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_26_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.26 (1).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_26_2.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.26 (2).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_26.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.26.jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_27_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27 (1).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_27_2.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27 (2).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_27_3.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27 (3).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_27_4.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27 (4).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_27.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.27.jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_28_1.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.28 (1).jpeg,,oui,photo du candidat,non,
+pdb_WhatsApp_Image_2026_12_11_at_08_48_28.jpg,pas_de_billet,photo_telephone,-,non,"photo de téléphone transmise par WhatsApp, EXIF effacé, origine déclarée par le candidat",pas_de_billet/WhatsApp Image 2026-12-11 at 08.48.28.jpeg,,oui,photo du candidat,non,

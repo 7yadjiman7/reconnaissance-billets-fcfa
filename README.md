@@ -57,7 +57,27 @@ python entrainer.py --modele cnn --epoques 12
 python evaluer.py
 ```
 
-Sur Google Colab (GPU) : `notebooks/entrainement_colab.ipynb`.
+## Entrainer sur Google Colab (recommande)
+
+Sur un PC sans GPU et avec peu de memoire, l'entrainement local a ete arrete par le systeme. Procedure Colab :
+
+1. Sur le PC, preparer l'archive (images nettoyees et augmentees, `decoupage.csv`, code) :
+   ```
+   python scripts/preparer_zip_colab.py --avec_code
+   ```
+   Elle produit `data_colab.zip` a la racine du projet. Ne pas la publier (images de sites tiers, photos personnelles).
+2. Ouvrir `notebooks/entrainement_colab.ipynb` dans Google Colab (*Fichier > Importer un notebook*),
+   puis *Execution > Modifier le type d'execution > GPU*.
+3. Executer les cellules dans l'ordre ; a l'etape 2, envoyer `data_colab.zip` (ou le deposer dans Google Drive).
+   Le notebook entraine MobileNet puis le petit CNN, affiche la courbe du seuil, evalue, teste `predire.py`
+   et compare les deux modeles.
+4. A la fin, `resultats_colab.zip` est telecharge automatiquement (dossiers `modele/` et `resultats/`).
+   Le dezipper **a la racine du projet** sur le PC :
+   ```
+   tar -xf resultats_colab.zip          (Windows 10+, ou clic droit > Extraire tout, ou unzip sous Linux/macOS)
+   ```
+5. Verifier en local, sans GPU : `python predire.py <photo> --details`. Le modele est sauvegarde sur CPU et
+   recharge avec `map_location="cpu"`.
 
 ## Donnees (a lire)
 

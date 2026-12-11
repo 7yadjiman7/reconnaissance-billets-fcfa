@@ -2,7 +2,8 @@
 
 data/brut/ n'est jamais modifie. Toutes les decisions sont dans data/sources.csv:
 image brute d'origine, classe, type, boite de recadrage (x0 y0 x1 y1, vide = image entiere),
-garder (oui/non) et collage (oui = l'augmentation colle l'image sur un fond).
+garder (oui/non), collage (oui = l'augmentation colle l'image sur un fond) et
+ensemble_force (vide, ou train/val/test pour imposer l'ensemble d'une image au decoupage).
 
 - Billets et billets etrangers (type autre_billet): uniquement les lignes de sources.csv.
 - Photos a la racine de data/brut/pas_de_billet/ sans ligne dans sources.csv: copiees
@@ -29,7 +30,7 @@ CLASSES = ["500", "1000", "2000", "5000", "10000", "pas_de_billet"]
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 MIN_FONDS = 20
 TAILLE_MAX_FOND = 1024  # cote max des photos pas_de_billet, pour limiter le disque
-COLONNES_MANIFESTE = ["fichier", "classe", "type", "groupe", "collage"]
+COLONNES_MANIFESTE = ["fichier", "classe", "type", "groupe", "collage", "ensemble_force"]
 EXIF_MARQUE, EXIF_MODELE = 271, 272  # numeros des balises EXIF "Make" et "Model"
 
 
@@ -79,7 +80,8 @@ def appliquer_sources(lignes, dossier_brut, dossier_propre):
         image.thumbnail((TAILLE_MAX_FOND, TAILLE_MAX_FOND))
         enregistrer(image, dossier_propre, ligne["classe"], ligne["fichier"])
         manifeste.append({"fichier": ligne["fichier"], "classe": ligne["classe"], "type": ligne["type"],
-                          "groupe": ligne["source_brute"], "collage": ligne["collage"]})
+                          "groupe": ligne["source_brute"], "collage": ligne["collage"],
+                          "ensemble_force": ligne.get("ensemble_force", "")})
     return manifeste
 
 
@@ -96,7 +98,7 @@ def ajouter_fonds(deja_traites, dossier_brut, dossier_propre):
         fichier = nom_propre("pdb", chemin)
         enregistrer(image, dossier_propre, "pas_de_billet", fichier)
         manifeste.append({"fichier": fichier, "classe": "pas_de_billet", "type": type_image,
-                          "groupe": relatif, "collage": "non"})
+                          "groupe": relatif, "collage": "non", "ensemble_force": ""})
     return manifeste
 
 
@@ -107,7 +109,7 @@ def ajouter_fonds_provisoires(dossier_brut, dossier_propre):
         fichier = nom_propre("prov", chemin)
         enregistrer(charger_image(chemin), dossier_propre, "pas_de_billet", fichier)
         manifeste.append({"fichier": fichier, "classe": "pas_de_billet", "type": "synthetique",
-                          "groupe": fichier, "collage": "non"})
+                          "groupe": fichier, "collage": "non", "ensemble_force": ""})
     return manifeste
 
 

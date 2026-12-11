@@ -8,6 +8,8 @@ Populations decoupees separement (graine 42):
 - chaque billet BCEAO      : test 2 (3 si 9 images ou plus), priorite aux photos reelles ; val 1
 - pas_de_billet, fonds     : test 6 dont jusqu'a 3 photos de telephone ; val 4 dont 1 photo de telephone
 - pas_de_billet, autre_billet (billets etrangers, pieces) : test 2 (3 si 9 ou plus) ; val 2
+Une image dont la colonne ensemble_force (sources.csv) est remplie va d'office dans cet ensemble
+(avec tout son groupe) ; elle compte dans le quota de cet ensemble.
 Ecrit data/decoupage.csv (lignes augmentee = non ; augmenter.py ajoute les variantes).
 """
 
@@ -65,14 +67,28 @@ def contient(type_image):
     return lambda groupe: any(l["type"] == type_image for l in groupe)
 
 
+def ensemble_impose(groupe):
+    """Ensemble impose par sources.csv pour ce groupe ('' si aucun)."""
+    imposes = {l.get("ensemble_force", "") for l in groupe} - {""}
+    if len(imposes) > 1:
+        raise SystemExit(f"Ensembles contradictoires imposes dans un meme groupe: {imposes}")
+    return imposes.pop() if imposes else ""
+
+
 def decouper_population(groupes, regles, generateur):
-    """Melange les groupes puis prend test, val, et laisse le reste en train."""
+    """Place les groupes imposes, melange les autres puis prend test, val, et laisse le reste en train."""
     n_test, prio_test, max_test, n_val, prio_val, max_val = regles
+    imposes = {"test": [], "val": [], "train": []}
+    for groupe in [g for g in groupes if ensemble_impose(g)]:
+        imposes[ensemble_impose(groupe)].append(groupe)
+        groupes.remove(groupe)
+    deja_test = sum(len(g) for g in imposes["test"])
+    deja_val = sum(len(g) for g in imposes["val"])
     generateur.shuffle(groupes)
     groupes.sort(key=len)  # les petits groupes d'abord: on depasse moins le nombre voulu
-    test = prendre(groupes, n_test, prio_test, max_test)
-    val = prendre(groupes, n_val, prio_val, max_val)
-    return {"test": test, "val": val, "train": groupes}
+    test = imposes["test"] + prendre(groupes, n_test - deja_test, prio_test, max_test)
+    val = imposes["val"] + prendre(groupes, n_val - deja_val, prio_val, max_val)
+    return {"test": test, "val": val, "train": imposes["train"] + groupes}
 
 
 def regles_population(classe, type_population, total):

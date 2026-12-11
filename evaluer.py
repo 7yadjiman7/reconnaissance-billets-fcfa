@@ -133,11 +133,16 @@ def sauver_planche_erreurs(erreurs, chemin, maximum=15):
     plt.close(figure)
 
 
+def pourcent(valeur):
+    """0.953 -> '95.3%' ; valeur absente (nan, ex. aucune reponse donnee) -> '-'."""
+    return "-" if np.isnan(valeur) else f"{valeur:.1%}"
+
+
 def ligne_tableau(nom, mesure, m):
     """Une ligne du tableau Markdown de synthese."""
-    return (f"| {nom} | {mesure} | {m['nb_images']} | {m['bonnes_reponses_sans_seuil']:.1%} | "
-            f"{m['precision_reponses_donnees']:.1%} | {m['taux_reprends_billets']:.1%} | "
-            f"{m['reprends_sans_billet']:.1%} | {m['reprends_billets_etrangers']:.1%} "
+    return (f"| {nom} | {mesure} | {m['nb_images']} | {pourcent(m['bonnes_reponses_sans_seuil'])} | "
+            f"{pourcent(m['precision_reponses_donnees'])} | {pourcent(m['taux_reprends_billets'])} | "
+            f"{pourcent(m['reprends_sans_billet'])} | {pourcent(m['reprends_billets_etrangers'])} "
             f"({m['nb_billets_etrangers']} img) |")
 
 

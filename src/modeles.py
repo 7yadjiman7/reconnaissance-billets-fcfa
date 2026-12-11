@@ -1,6 +1,7 @@
 """Les deux modeles: MobileNetV3-Large adapte (transfert d'apprentissage) et petit CNN maison."""
 
 import torch
+import torchvision
 from torch import nn
 from torchvision.models import MobileNet_V3_Large_Weights, mobilenet_v3_large
 
@@ -84,12 +85,19 @@ def creer_modele(nom, pre_entraine=True):
 
 
 def sauver_modele(chemin, modele, nom, seuil):
-    """Sauvegarde poids + nom du modele + liste des classes + seuil dans un seul fichier."""
-    torch.save({"nom": nom, "poids": modele.state_dict(), "classes": CLASSES, "seuil": seuil}, chemin)
+    """Sauvegarde poids (sur CPU) + nom + classes + seuil + versions dans un seul fichier.
+
+    Les poids sont copies sur CPU avant la sauvegarde: un modele entraine sur le GPU de
+    Colab se recharge ainsi sur un PC sans GPU.
+    """
+    poids_cpu = {cle: valeur.detach().cpu() for cle, valeur in modele.state_dict().items()}
+    torch.save({"nom": nom, "poids": poids_cpu, "classes": CLASSES, "seuil": float(seuil),
+                "version_torch": str(torch.__version__), "version_torchvision": str(torchvision.__version__)}, chemin)
 
 
 def charger_modele(chemin):
     """Recharge un modele sauvegarde, en mode evaluation, sur CPU. Renvoie (modele, classes, seuil)."""
+    # map_location="cpu": les tenseurs sont charges en memoire CPU, meme sans GPU sur la machine
     contenu = torch.load(chemin, map_location="cpu")
     # pre_entraine=False: inutile de telecharger les poids ImageNet, on charge les notres juste apres
     modele = creer_modele(contenu["nom"], pre_entraine=False)
