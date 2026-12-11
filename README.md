@@ -116,7 +116,7 @@ pas me les procurer avant la soutenance. Ecart assume :
   recadrage, remarque) est dans [data/sources.csv](data/sources.csv).
 - **Classe `pas_de_billet`** : deux sortes d'images.
   - Photos sans billet (table, lit, sol, mains, cahier, tickets, tissus...), dans `data/brut/pas_de_billet/` :
-    57 images web apres nettoyage, plus 20 photos de telephone prises par le candidat (transmises par
+    57 images web apres nettoyage, plus 19 photos de telephone prises par le candidat (transmises par
     WhatsApp, qui efface l'EXIF : leur origine est declaree dans `data/sources.csv`). Elles servent
     aussi de fonds pour coller les billets scannes.
   - Billets d'autres monnaies et pieces (type `autre_billet`, 27 images : euros, dollars, rands, BEAC d'Afrique centrale),
@@ -142,5 +142,7 @@ src/modeles.py         MobileNetV3 adapte + petit CNN
 src/augmentation.py    fonctions d'augmentation hors ligne
 src/decision.py        regle "Reprends la photo" et choix du seuil
 scripts/               nettoyage, dedoublonnage, decoupage, augmentation, inventaire
-resultats/             figures et metriques
+modele/                modeles entraines (MobileNetV3 et petit CNN : poids, classes, seuil)
+resultats/             courbes d'entrainement, courbe du seuil, matrices de confusion
+RESULTATS.md           resultats chiffres, erreurs expliquees, limites
 ```
