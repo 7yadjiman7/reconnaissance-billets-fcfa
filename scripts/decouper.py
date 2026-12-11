@@ -1,100 +1,121 @@
 """Decoupage train / validation / test des images ORIGINALES nettoyees (avant augmentation).
 
-Les images qui viennent de la meme image brute (ex. recto et verso d'un meme scan,
-deux billets d'une meme photo) forment un "groupe" et restent dans le meme ensemble :
+Lit data/propre/manifeste.csv (ecrit par nettoyer.py). Les images issues de la meme image
+brute (ex. recto et verso d'un meme scan) forment un "groupe" qui reste dans un seul ensemble:
 sinon le meme decor ou le meme billet se retrouverait en train et en test.
+
+Populations decoupees separement (graine 42):
+- chaque billet BCEAO      : test 2 (3 si 9 images ou plus), priorite aux photos reelles ; val 1
+- pas_de_billet, fonds     : test 6 dont jusqu'a 3 photos de telephone ; val 4 dont 1 photo de telephone
+- pas_de_billet, autre_billet (billets etrangers, pieces) : test 2 (3 si 9 ou plus) ; val 2
 Ecrit data/decoupage.csv (lignes augmentee = non ; augmenter.py ajoute les variantes).
 """
 
 import argparse
 import csv
 import random
+import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-CLASSES = ["500", "1000", "2000", "5000", "10000", "pas_de_billet"]
-COLONNES = ["chemin", "original", "classe", "type", "ensemble", "augmentee"]
+sys.path.append(str(RACINE))
+
+from src.donnees import CLASSES, ecrire_decoupage  # noqa: E402
+
+SANS_LIMITE = 10 ** 6
 
 
-def lire_infos_billets(chemin_sources):
-    """Renvoie {fichier: (type, groupe)} pour les billets gardes de sources.csv."""
-    infos = {}
-    with open(chemin_sources, encoding="utf-8", newline="") as f:
-        for ligne in csv.DictReader(f):
-            if ligne["garder"] == "oui":
-                infos[ligne["fichier"]] = (ligne["type"], ligne["source_brute"])
-    return infos
+def lire_manifeste(chemin):
+    """Lignes du manifeste ecrit par nettoyer.py."""
+    with open(chemin, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
 
-def construire_groupes(classe, dossier_propre, infos):
-    """Liste des groupes d'une classe: chaque groupe = liste de (chemin, type)."""
+def construire_groupes(lignes):
+    """Regroupe les lignes qui viennent de la meme image brute. Renvoie une liste de groupes."""
     groupes = {}
-    for chemin in sorted((dossier_propre / classe).glob("*.jpg")):
-        if classe == "pas_de_billet":
-            # les fonds provisoires sont marques "synthetique", les vraies photos "photo_reelle"
-            type_image = "synthetique" if chemin.name.startswith("prov") else "photo_reelle"
-            groupe = chemin.name
-        else:
-            type_image, groupe = infos[chemin.name]
-        groupes.setdefault(groupe, []).append((chemin, type_image))
+    for ligne in lignes:
+        groupes.setdefault(ligne["groupe"], []).append(ligne)
     return list(groupes.values())
 
 
-def nombre_voulu(classe, total):
-    """Nombre d'images voulues en test et en validation pour une classe."""
-    if classe == "pas_de_billet":
-        return 6, 4
-    return (3 if total >= 9 else 2), 1
+def prendre(groupes, minimum, prioritaire, max_prioritaires):
+    """Retire des groupes de la liste jusqu'a avoir `minimum` images.
 
-
-def prendre(groupes, minimum):
-    """Retire des groupes de la liste jusqu'a avoir au moins `minimum` images."""
-    choisis = []
-    while groupes and sum(len(g) for g in choisis) < minimum:
-        choisis.append(groupes.pop(0))
+    On prend d'abord des groupes `prioritaire` (au plus `max_prioritaires` images),
+    puis on complete avec les autres groupes, dans l'ordre de la liste.
+    """
+    choisis, nb_prioritaires = [], 0
+    for groupe in [g for g in groupes if prioritaire(g)]:
+        if sum(len(g) for g in choisis) >= minimum or nb_prioritaires + len(groupe) > max_prioritaires:
+            break
+        choisis.append(groupe)
+        nb_prioritaires += len(groupe)
+    for groupe in [g for g in groupes if g not in choisis]:
+        if sum(len(g) for g in choisis) >= minimum:
+            break
+        choisis.append(groupe)
+    for groupe in choisis:
+        groupes.remove(groupe)
     return choisis
 
 
-def decouper_classe(groupes, classe, generateur):
-    """Repartit les groupes d'une classe en test, val et train."""
-    total = sum(len(g) for g in groupes)
-    n_test, n_val = nombre_voulu(classe, total)
+def contient(type_image):
+    """Fonction qui teste si un groupe contient une image du type donne."""
+    return lambda groupe: any(l["type"] == type_image for l in groupe)
+
+
+def decouper_population(groupes, regles, generateur):
+    """Melange les groupes puis prend test, val, et laisse le reste en train."""
+    n_test, prio_test, max_test, n_val, prio_val, max_val = regles
     generateur.shuffle(groupes)
-    # Test: d'abord les groupes contenant une photo reelle (les plus proches de la demo),
-    # puis les plus petits groupes pour ne pas depasser le nombre voulu.
-    groupes.sort(key=lambda g: (not any(t == "photo_reelle" for _, t in g), len(g)))
-    test = prendre(groupes, n_test)
-    # Validation: les plus petits groupes restants (ordre deja melange).
-    groupes.sort(key=len)
-    val = prendre(groupes, n_val)
+    groupes.sort(key=len)  # les petits groupes d'abord: on depasse moins le nombre voulu
+    test = prendre(groupes, n_test, prio_test, max_test)
+    val = prendre(groupes, n_val, prio_val, max_val)
     return {"test": test, "val": val, "train": groupes}
 
 
+def regles_population(classe, type_population, total):
+    """(n_test, priorite test, max prioritaires test, n_val, priorite val, max prioritaires val)."""
+    jamais = lambda groupe: False  # noqa: E731
+    if classe != "pas_de_billet":
+        return (3 if total >= 9 else 2), contient("photo_reelle"), SANS_LIMITE, 1, jamais, 0
+    if type_population == "autre_billet":
+        return (3 if total >= 9 else 2), jamais, 0, 2, jamais, 0
+    return 6, contient("photo_telephone"), 3, 4, contient("photo_telephone"), 1
+
+
 def main():
-    """Decoupe toutes les classes avec la graine 42 et ecrit data/decoupage.csv."""
+    """Decoupe chaque population et ecrit data/decoupage.csv."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--propre", default="data/propre")
-    parser.add_argument("--sources", default="data/sources.csv")
+    parser.add_argument("--manifeste", default="data/propre/manifeste.csv")
     parser.add_argument("--sortie", default="data/decoupage.csv")
     parser.add_argument("--graine", type=int, default=42)
     args = parser.parse_args()
 
     generateur = random.Random(args.graine)
-    infos = lire_infos_billets(RACINE / args.sources)
-    lignes = []
+    manifeste = lire_manifeste(RACINE / args.manifeste)
+    sortie = []
     for classe in CLASSES:
-        groupes = construire_groupes(classe, RACINE / args.propre, infos)
-        for ensemble, liste in decouper_classe(groupes, classe, generateur).items():
-            for groupe in liste:
-                for chemin, type_image in groupe:
-                    relatif = chemin.relative_to(RACINE).as_posix()
-                    lignes.append([relatif, relatif, classe, type_image, ensemble, "non"])
+        de_la_classe = [l for l in manifeste if l["classe"] == classe]
+        if classe == "pas_de_billet":
+            populations = {"fonds": [l for l in de_la_classe if l["type"] != "autre_billet"],
+                           "autre_billet": [l for l in de_la_classe if l["type"] == "autre_billet"]}
+        else:
+            populations = {"billets": de_la_classe}
+        for type_population, lignes in populations.items():
+            regles = regles_population(classe, type_population, len(lignes))
+            repartition = decouper_population(construire_groupes(lignes), regles, generateur)
+            for ensemble, groupes in repartition.items():
+                for groupe in groupes:
+                    for l in groupe:
+                        chemin = f"data/propre/{classe}/{l['fichier']}"
+                        sortie.append({"chemin": chemin, "original": chemin, "classe": classe,
+                                       "type": l["type"], "ensemble": ensemble, "augmentee": "non",
+                                       "collage": l["collage"]})
 
-    with open(RACINE / args.sortie, "w", encoding="utf-8", newline="") as f:
-        ecrivain = csv.writer(f)
-        ecrivain.writerow(COLONNES)
-        ecrivain.writerows(lignes)
-    print(f"{len(lignes)} originaux ecrits dans {args.sortie}")
+    ecrire_decoupage(RACINE / args.sortie, sortie)
+    print(f"{len(sortie)} originaux ecrits dans {args.sortie}")
 
 
 if __name__ == "__main__":

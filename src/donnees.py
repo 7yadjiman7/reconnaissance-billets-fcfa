@@ -11,7 +11,9 @@ from src.pretraitement import charger_image
 
 RACINE = Path(__file__).resolve().parent.parent
 CLASSES = ["500", "1000", "2000", "5000", "10000", "pas_de_billet"]
-COLONNES = ["chemin", "original", "classe", "type", "ensemble", "augmentee"]
+# collage = oui: l'augmentation colle l'image sur un fond (scans de billets, billets etrangers scannes)
+COLONNES = ["chemin", "original", "classe", "type", "ensemble", "augmentee", "collage"]
+TYPES_FONDS = {"photo_telephone", "photo_web", "synthetique"}  # seules images utilisables comme fonds
 
 
 def lire_decoupage(chemin_csv):
@@ -26,6 +28,11 @@ def ecrire_decoupage(chemin_csv, lignes):
         ecrivain = csv.DictWriter(f, fieldnames=COLONNES)
         ecrivain.writeheader()
         ecrivain.writerows(lignes)
+
+
+def est_un_fond(ligne):
+    """Vrai si l'original est une photo sans billet utilisable comme fond (pas un billet etranger)."""
+    return ligne["classe"] == "pas_de_billet" and ligne["type"] in TYPES_FONDS
 
 
 def selectionner(lignes, ensemble, augmentee=None):

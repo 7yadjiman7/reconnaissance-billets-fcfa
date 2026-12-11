@@ -18,7 +18,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.append(str(RACINE))
 
 from src.augmentation import augmenter_billet, augmenter_fond, creer_degradations  # noqa: E402
-from src.donnees import CLASSES, ecrire_decoupage, lire_decoupage  # noqa: E402
+from src.donnees import CLASSES, ecrire_decoupage, est_un_fond, lire_decoupage  # noqa: E402
 from src.pretraitement import charger_image  # noqa: E402
 
 
@@ -31,7 +31,9 @@ def nombre_de_variantes(nb_originaux, n, cible):
 
 def augmenter_ensemble(originaux, ensemble, n, cible, rng, degradations):
     """Genere les variantes d'un ensemble (train ou val). Renvoie les nouvelles lignes."""
-    fonds = [charger_image(RACINE / l["chemin"]) for l in originaux if l["classe"] == "pas_de_billet"]
+    # Fonds: uniquement les photos sans billet du meme ensemble, JAMAIS les billets etrangers
+    # (sinon un billet BCEAO serait colle sur une image contenant deja un autre billet).
+    fonds = [charger_image(RACINE / l["chemin"]) for l in originaux if est_un_fond(l)]
     nouvelles = []
     for classe in CLASSES:
         de_la_classe = [l for l in originaux if l["classe"] == classe]
@@ -44,10 +46,10 @@ def augmenter_ensemble(originaux, ensemble, n, cible, rng, degradations):
             image = charger_image(RACINE / ligne["chemin"])
             nom = Path(ligne["chemin"]).stem
             for numero in range(variantes):
-                if classe == "pas_de_billet":
+                if est_un_fond(ligne):
                     variante = augmenter_fond(image, rng, degradations)
-                else:
-                    variante = augmenter_billet(image, ligne["type"], fonds, rng, degradations)
+                else:  # billets BCEAO et billets etrangers: meme augmentation
+                    variante = augmenter_billet(image, ligne["collage"] == "oui", fonds, rng, degradations)
                 chemin = dossier / f"{nom}_aug{numero:03d}.jpg"
                 variante.save(chemin, quality=92)
                 nouvelles.append({**ligne, "chemin": chemin.relative_to(RACINE).as_posix(),

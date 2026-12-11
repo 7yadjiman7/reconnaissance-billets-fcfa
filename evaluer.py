@@ -20,7 +20,7 @@ from sklearn.metrics import ConfusionMatrixDisplay, classification_report  # noq
 
 from src.augmentation import augmenter_billet, augmenter_fond, creer_degradations  # noqa: E402
 from src.decision import calculer_probabilites, decider, mesurer_avec_seuil  # noqa: E402
-from src.donnees import CLASSES, lire_decoupage, selectionner  # noqa: E402
+from src.donnees import CLASSES, est_un_fond, lire_decoupage, selectionner  # noqa: E402
 from src.modeles import charger_modele  # noqa: E402
 from src.pretraitement import charger_image, image_vers_tenseur  # noqa: E402
 
@@ -32,7 +32,7 @@ def generer_test_augmente(originaux, n_variantes, graine):
     """Cree n variantes de chaque original du test (fonds = photos pas_de_billet du test)."""
     rng = np.random.default_rng(graine)
     degradations = creer_degradations(graine)
-    fonds = [charger_image(RACINE / l["chemin"]) for l in originaux if l["classe"] == "pas_de_billet"]
+    fonds = [charger_image(RACINE / l["chemin"]) for l in originaux if est_un_fond(l)]
     dossier = RACINE / "data" / "augmente" / "test"
     shutil.rmtree(dossier, ignore_errors=True)
     lignes = []
@@ -40,10 +40,10 @@ def generer_test_augmente(originaux, n_variantes, graine):
         image = charger_image(RACINE / ligne["chemin"])
         (dossier / ligne["classe"]).mkdir(parents=True, exist_ok=True)
         for numero in range(n_variantes):
-            if ligne["classe"] == "pas_de_billet":
+            if est_un_fond(ligne):
                 variante = augmenter_fond(image, rng, degradations)
             else:
-                variante = augmenter_billet(image, ligne["type"], fonds, rng, degradations)
+                variante = augmenter_billet(image, ligne["collage"] == "oui", fonds, rng, degradations)
             chemin = dossier / ligne["classe"] / f"{Path(ligne['chemin']).stem}_test{numero:02d}.jpg"
             variante.save(chemin, quality=92)
             lignes.append({**ligne, "chemin": chemin.relative_to(RACINE).as_posix(), "augmentee": "oui"})
@@ -64,20 +64,31 @@ def probabilites_lignes(modele, lignes, tta=False, taille_lot=64):
     return np.concatenate(resultats)
 
 
-def mesurer(probas, vraies, seuil):
-    """Toutes les mesures d'un modele sur une mesure de test."""
+def taux_reprends(messages, indices):
+    """Part des images listees pour lesquelles la reponse est 'Reprends la photo'."""
+    if not indices:
+        return float("nan")
+    return float(np.mean([messages[i] == "Reprends la photo" for i in indices]))
+
+
+def mesurer(lignes, probas, vraies, seuil):
+    """Toutes les mesures d'un modele sur une mesure de test.
+
+    Les photos sans billet (fonds) et les billets etrangers sont comptes a part:
+    pour les deux, la bonne reponse est 'Reprends la photo'.
+    """
     precision, rejet = mesurer_avec_seuil(probas, vraies, CLASSES, seuil)
-    rejet_index = CLASSES.index("pas_de_billet")
-    predites = probas.argmax(1)
-    sans_billet = vraies == rejet_index
     messages = [decider(p, CLASSES, seuil) for p in probas]
-    fonds_rejetes = np.mean([messages[i] == "Reprends la photo" for i in np.where(sans_billet)[0]])
+    fonds = [i for i, l in enumerate(lignes) if est_un_fond(l)]
+    etrangers = [i for i, l in enumerate(lignes) if l["type"] == "autre_billet"]
     return {
         "nb_images": int(len(vraies)),
-        "bonnes_reponses_sans_seuil": float((predites == vraies).mean()),
+        "bonnes_reponses_sans_seuil": float((probas.argmax(1) == vraies).mean()),
         "precision_reponses_donnees": precision,
         "taux_reprends_billets": rejet,
-        "pas_de_billet_bien_rejetes": float(fonds_rejetes),
+        "reprends_sans_billet": taux_reprends(messages, fonds),
+        "reprends_billets_etrangers": taux_reprends(messages, etrangers),
+        "nb_billets_etrangers": len(etrangers),
     }
 
 
@@ -126,7 +137,8 @@ def ligne_tableau(nom, mesure, m):
     """Une ligne du tableau Markdown de synthese."""
     return (f"| {nom} | {mesure} | {m['nb_images']} | {m['bonnes_reponses_sans_seuil']:.1%} | "
             f"{m['precision_reponses_donnees']:.1%} | {m['taux_reprends_billets']:.1%} | "
-            f"{m['pas_de_billet_bien_rejetes']:.1%} |")
+            f"{m['reprends_sans_billet']:.1%} | {m['reprends_billets_etrangers']:.1%} "
+            f"({m['nb_billets_etrangers']} img) |")
 
 
 def main():
@@ -145,7 +157,8 @@ def main():
 
     resume, rapports, toutes_erreurs = {}, [], []
     tableau = ["| Modele | Mesure | Images | Bonnes reponses sans seuil | Precision sur reponses donnees "
-               "| Taux 'Reprends' (billets) | pas_de_billet rejetes |", "|---|---|---|---|---|---|---|"]
+               "| Taux 'Reprends' (billets BCEAO) | 'Reprends' sur photos sans billet "
+               "| 'Reprends' sur billets etrangers |", "|---|---|---|---|---|---|---|---|"]
     for nom in args.modeles:
         if not (RACINE / FICHIERS_MODELES[nom]).exists():
             print(f"Modele {nom} absent, ignore.")
@@ -157,7 +170,7 @@ def main():
             for tta in variantes_tta:
                 probas = probabilites_lignes(modele, lignes, tta)
                 etiquette = nom + (" + TTA" if tta else "")
-                m = mesurer(probas, vraies, seuil)
+                m = mesurer(lignes, probas, vraies, seuil)
                 resume[f"{etiquette} / {nom_mesure}"] = {**m, "seuil": seuil}
                 tableau.append(ligne_tableau(etiquette, nom_mesure, m))
                 if tta:

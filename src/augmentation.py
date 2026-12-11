@@ -218,11 +218,11 @@ def simuler_capteur(tableau, rng, degradations):
 
 # ---------------------------------------------------------------- fonctions principales
 
-def augmenter_billet(image, type_image, fonds, rng, degradations):
-    """Fabrique une variante d'une image de billet (scan colle sur un fond, ou photo reelle)."""
+def augmenter_billet(image, collage, fonds, rng, degradations):
+    """Variante d'une image de billet (BCEAO ou etranger): collee sur un fond si collage, sinon decor garde."""
     if rng.random() < 0.4:
         image = user_billet(image, rng)
-    if type_image == "scan":
+    if collage:
         fond = fonds[int(rng.integers(0, len(fonds)))]
         tableau = composer_sur_fond(image, fond, rng)
     else:

@@ -1,25 +1,36 @@
-"""Nettoyage: produit data/propre/<classe>/ a partir de data/brut/ et de data/sources.csv.
+"""Nettoyage: produit data/propre/<classe>/ et data/propre/manifeste.csv a partir de data/brut/.
 
-data/brut/ n'est jamais modifie. Chaque ligne de sources.csv indique l'image brute
-d'origine, la boite de recadrage (x0 y0 x1 y1, vide = image entiere) et si l'image
-est gardee. Les photos pas_de_billet sont copiees telles quelles (orientation corrigee).
+data/brut/ n'est jamais modifie. Toutes les decisions sont dans data/sources.csv:
+image brute d'origine, classe, type, boite de recadrage (x0 y0 x1 y1, vide = image entiere),
+garder (oui/non) et collage (oui = l'augmentation colle l'image sur un fond).
+
+- Billets et billets etrangers (type autre_billet): uniquement les lignes de sources.csv.
+- Photos a la racine de data/brut/pas_de_billet/ sans ligne dans sources.csv: copiees
+  automatiquement (ce sont les fonds). Type photo_telephone si l'EXIF indique un appareil
+  (marque ou modele), sinon photo_web.
+- Une image de autres_billets/ absente de sources.csv est ignoree et signalee (a examiner).
 """
 
 import argparse
 import csv
+import re
 import shutil
 import sys
 from pathlib import Path
+
+from PIL import Image
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.append(str(RACINE))
 
 from src.pretraitement import charger_image  # noqa: E402
 
-CLASSES_BILLETS = ["500", "1000", "2000", "5000", "10000"]
+CLASSES = ["500", "1000", "2000", "5000", "10000", "pas_de_billet"]
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
-MIN_PAS_DE_BILLET = 20
+MIN_FONDS = 20
 TAILLE_MAX_FOND = 1024  # cote max des photos pas_de_billet, pour limiter le disque
+COLONNES_MANIFESTE = ["fichier", "classe", "type", "groupe", "collage"]
+EXIF_MARQUE, EXIF_MODELE = 271, 272  # numeros des balises EXIF "Make" et "Model"
 
 
 def lire_sources(chemin_csv):
@@ -28,72 +39,120 @@ def lire_sources(chemin_csv):
         return list(csv.DictReader(f))
 
 
-def nettoyer_billets(lignes, dossier_brut, dossier_propre):
-    """Recadre et copie les images de billets gardees. Renvoie le nombre par classe."""
-    compte = {classe: 0 for classe in CLASSES_BILLETS}
+def lister_images(dossier):
+    """Liste triee des fichiers image d'un dossier (sans les sous-dossiers)."""
+    if not dossier.exists():
+        return []
+    return sorted(p for p in dossier.iterdir() if p.is_file() and p.suffix.lower() in EXTENSIONS)
+
+
+def nom_propre(prefixe, chemin):
+    """'images (14).jpg' -> 'pdb_images_14.jpg' (nom stable, sans espace ni parenthese)."""
+    morceau = re.sub(r"[^0-9a-zA-Z]+", "_", chemin.stem).strip("_")
+    return f"{prefixe}_{morceau}.jpg"
+
+
+def vient_d_un_telephone(chemin):
+    """Vrai si l'EXIF de l'image contient la marque ou le modele d'un appareil photo."""
+    exif = Image.open(chemin).getexif()
+    return bool(exif.get(EXIF_MARQUE) or exif.get(EXIF_MODELE))
+
+
+def enregistrer(image, dossier_propre, classe, fichier):
+    """Enregistre une image propre dans data/propre/<classe>/."""
+    dossier = dossier_propre / classe
+    dossier.mkdir(parents=True, exist_ok=True)
+    image.save(dossier / fichier, quality=95)
+
+
+def appliquer_sources(lignes, dossier_brut, dossier_propre):
+    """Applique les decisions de sources.csv. Renvoie les lignes du manifeste."""
+    manifeste = []
     for ligne in lignes:
         if ligne["garder"] != "oui":
-            print(f"  exclue : {ligne['fichier']} ({ligne['remarque']})")
+            print(f"  exclue : {ligne['source_brute']} ({ligne['remarque']})")
             continue
         image = charger_image(dossier_brut / ligne["source_brute"])
         if ligne["boite"].strip():
             x0, y0, x1, y1 = [int(v) for v in ligne["boite"].split()]
             image = image.crop((x0, y0, x1, y1))
-        dossier = dossier_propre / ligne["classe"]
-        dossier.mkdir(parents=True, exist_ok=True)
-        image.save(dossier / ligne["fichier"], quality=95)
-        compte[ligne["classe"]] += 1
-    return compte
-
-
-def lister_images(dossier):
-    """Liste triee des fichiers image d'un dossier (vide si le dossier n'existe pas)."""
-    if not dossier.exists():
-        return []
-    return sorted(p for p in dossier.iterdir() if p.suffix.lower() in EXTENSIONS)
-
-
-def nettoyer_pas_de_billet(dossier_brut, dossier_propre):
-    """Copie les photos sans billet (reduites a 1024 px). Utilise les fonds provisoires si besoin."""
-    photos = lister_images(dossier_brut / "pas_de_billet")
-    provisoires = lister_images(dossier_brut / "pas_de_billet_provisoire")
-    if len(photos) < MIN_PAS_DE_BILLET and provisoires:
-        print(f"  ATTENTION : seulement {len(photos)} vraies photos pas_de_billet. "
-              f"Ajout de {len(provisoires)} fonds PROVISOIRES synthetiques.")
-        photos = photos + provisoires
-    sortie = dossier_propre / "pas_de_billet"
-    if sortie.exists():
-        shutil.rmtree(sortie)
-    sortie.mkdir(parents=True)
-    for numero, chemin in enumerate(photos, start=1):
-        image = charger_image(chemin)
         image.thumbnail((TAILLE_MAX_FOND, TAILLE_MAX_FOND))
-        prefixe = "prov" if "provisoire" in chemin.parent.name else "pdb"
-        image.save(sortie / f"{prefixe}_{numero:02d}.jpg", quality=95)
-    return len(photos)
+        enregistrer(image, dossier_propre, ligne["classe"], ligne["fichier"])
+        manifeste.append({"fichier": ligne["fichier"], "classe": ligne["classe"], "type": ligne["type"],
+                          "groupe": ligne["source_brute"], "collage": ligne["collage"]})
+    return manifeste
+
+
+def ajouter_fonds(deja_traites, dossier_brut, dossier_propre):
+    """Copie les photos sans billet de la racine de pas_de_billet/ non decrites dans sources.csv."""
+    manifeste = []
+    for chemin in lister_images(dossier_brut / "pas_de_billet"):
+        relatif = chemin.relative_to(dossier_brut).as_posix()
+        if relatif in deja_traites:
+            continue
+        type_image = "photo_telephone" if vient_d_un_telephone(chemin) else "photo_web"
+        image = charger_image(chemin)  # exif_transpose: la photo est remise a l'endroit
+        image.thumbnail((TAILLE_MAX_FOND, TAILLE_MAX_FOND))
+        fichier = nom_propre("pdb", chemin)
+        enregistrer(image, dossier_propre, "pas_de_billet", fichier)
+        manifeste.append({"fichier": fichier, "classe": "pas_de_billet", "type": type_image,
+                          "groupe": relatif, "collage": "non"})
+    return manifeste
+
+
+def ajouter_fonds_provisoires(dossier_brut, dossier_propre):
+    """Fonds synthetiques provisoires (scripts/fonds_provisoires.py), si les vraies photos manquent."""
+    manifeste = []
+    for chemin in lister_images(dossier_brut / "pas_de_billet_provisoire"):
+        fichier = nom_propre("prov", chemin)
+        enregistrer(charger_image(chemin), dossier_propre, "pas_de_billet", fichier)
+        manifeste.append({"fichier": fichier, "classe": "pas_de_billet", "type": "synthetique",
+                          "groupe": fichier, "collage": "non"})
+    return manifeste
+
+
+def signaler_non_repertories(deja_traites, dossier_brut):
+    """Affiche les images de autres_billets/ qui n'ont pas de ligne dans sources.csv."""
+    for chemin in lister_images(dossier_brut / "pas_de_billet" / "autres_billets"):
+        if chemin.relative_to(dossier_brut).as_posix() not in deja_traites:
+            print(f"  NON REPERTORIEE (ignoree, a decrire dans sources.csv) : {chemin.name}")
 
 
 def main():
-    """Point d'entree: nettoie toutes les classes et signale les classes trop faibles."""
+    """Point d'entree: nettoie toutes les classes, ecrit le manifeste, affiche les effectifs."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--brut", default="data/brut")
     parser.add_argument("--propre", default="data/propre")
     parser.add_argument("--sources", default="data/sources.csv")
     args = parser.parse_args()
 
-    dossier_brut = RACINE / args.brut
-    dossier_propre = RACINE / args.propre
-    for classe in CLASSES_BILLETS:  # on repart de zero pour ne pas garder d'anciens fichiers
-        if (dossier_propre / classe).exists():
-            shutil.rmtree(dossier_propre / classe)
+    dossier_brut, dossier_propre = RACINE / args.brut, RACINE / args.propre
+    shutil.rmtree(dossier_propre, ignore_errors=True)  # data/propre est entierement regenere
 
-    compte = nettoyer_billets(lire_sources(RACINE / args.sources), dossier_brut, dossier_propre)
-    compte["pas_de_billet"] = nettoyer_pas_de_billet(dossier_brut, dossier_propre)
+    sources = lire_sources(RACINE / args.sources)
+    deja_traites = {l["source_brute"] for l in sources}
+    manifeste = appliquer_sources(sources, dossier_brut, dossier_propre)
+    fonds = ajouter_fonds(deja_traites, dossier_brut, dossier_propre)
+    fonds += [m for m in manifeste if m["classe"] == "pas_de_billet" and m["type"] != "autre_billet"]
+    if len(fonds) < MIN_FONDS:
+        print(f"  ATTENTION : seulement {len(fonds)} vraies photos sans billet: ajout des fonds PROVISOIRES.")
+        manifeste += ajouter_fonds_provisoires(dossier_brut, dossier_propre)
+    manifeste += [f for f in fonds if f not in manifeste]
+    signaler_non_repertories(deja_traites, dossier_brut)
 
-    print("\nImages propres par classe :")
-    for classe, nombre in compte.items():
-        alerte = "  <-- MOINS DE 4 IMAGES, A SIGNALER" if nombre < 4 else ""
-        print(f"  {classe:>14} : {nombre}{alerte}")
+    with open(dossier_propre / "manifeste.csv", "w", encoding="utf-8", newline="") as f:
+        ecrivain = csv.DictWriter(f, fieldnames=COLONNES_MANIFESTE)
+        ecrivain.writeheader()
+        ecrivain.writerows(manifeste)
+
+    print("\nImages propres par classe et par type :")
+    for classe in CLASSES:
+        types = {}
+        for m in manifeste:
+            if m["classe"] == classe:
+                types[m["type"]] = types.get(m["type"], 0) + 1
+        alerte = "  <-- MOINS DE 4 IMAGES, A SIGNALER" if sum(types.values()) < 4 else ""
+        print(f"  {classe:>14} : {sum(types.values()):3d}  {types}{alerte}")
 
 
 if __name__ == "__main__":

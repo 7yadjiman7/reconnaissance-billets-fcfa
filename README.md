@@ -67,10 +67,14 @@ pas me les procurer avant la soutenance. Ecart assume :
   apres nettoyage (6 pour 500 F, 8 pour chacune des autres coupures). Une image a ete exclue (filigrane
   impossible a retirer). Le detail image par image (type scan ou photo reelle, face, filigrane,
   recadrage, remarque) est dans [data/sources.csv](data/sources.csv).
-- **Classe `pas_de_billet`** : photos sans billet (table, lit, sol, main vide, cahier...) a placer dans
-  `data/brut/pas_de_billet/`. Elles servent aussi de fonds pour coller les billets scannes.
-  **Etat actuel : voir RESULTATS.md** (des fonds synthetiques provisoires ont ete utilises tant que les
-  vraies photos n'etaient pas disponibles).
+- **Classe `pas_de_billet`** : deux sortes d'images.
+  - Photos sans billet (table, lit, sol, mains, cahier, tickets, tissus...), dans `data/brut/pas_de_billet/` :
+    57 images web apres nettoyage, plus des photos de telephone (reconnues par leur EXIF). Elles servent
+    aussi de fonds pour coller les billets scannes.
+  - Billets d'autres monnaies et pieces (type `autre_billet`, 27 images : euros, dollars, rands, BEAC),
+    exemples negatifs qui ne servent **jamais** de fonds. Deux billets BCEAO de l'ancienne serie ont ete
+    exclus (trop proches des billets actuels).
+  Toutes les decisions (reclassement, recadrage de filigrane, exclusion, doublon) sont dans `data/sources.csv`.
 - Tout le reste du volume vient de l'augmentation (collage sur fond, perspective, eclairage, usure
   simulee, flou, compression...).
 
