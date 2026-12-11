@@ -2,9 +2,12 @@
 
 ## Etat du projet
 
-- Chaine de donnees terminee : nettoyage, dedoublonnage, decoupage train/val/test, augmentation.
-- **Modele en cours d'entrainement sur Google Colab** (GPU) : le modele entraine (`modele/mobilenet_billets.pt`)
-  et `RESULTATS.md` seront ajoutes ensuite. D'ici la, `predire.py` ne peut pas encore etre lance.
+- Termine : donnees (nettoyage, dedoublonnage, decoupage, augmentation), entrainement sur Google Colab (GPU),
+  evaluation. Le modele entraine est dans `modele/mobilenet_billets.pt` : `predire.py` fonctionne sur CPU.
+- Resultats sur le test principal (19 images) : **89.5 % de bonnes reponses avec TTA** (84.2 % sans),
+  contre 42.1 % pour un petit CNN entraine de zero. Details et limites : [RESULTATS.md](RESULTATS.md).
+- Principales limites : billets issus du web (pas de photos de vrais billets), test tres petit, seuil trop
+  permissif, un billet BEAC de 500 F reconnu a tort comme 500 F BCEAO.
 - Les figures qui montrent des images du jeu de donnees (planche d'augmentation, planche des erreurs) ne sont
   pas publiees : images de sites tiers et photos personnelles. Elles sont decrites dans `RESULTATS.md`.
 
@@ -35,9 +38,21 @@ pip install -r requirements.txt
 ## Prediction (demo)
 
 ```
+python predire.py ma_photo.jpg --details
+```
+
+Exemple de sortie (billet de 500 F du test) :
+
+```
+Billet de 500 F
+```
+
+Autres options :
+
+```
 python predire.py photo.jpg
 python predire.py photo.jpg --details      affiche aussi les probabilites des 6 classes
-python predire.py photo.jpg --tta          moyenne sur 4 rotations de la photo (optionnel)
+python predire.py photo.jpg --sans-tta     sans la moyenne sur 4 rotations (TTA active par defaut)
 ```
 
 Le modele entraine est fourni dans `modele/mobilenet_billets.pt` (poids, liste des classes et seuil).

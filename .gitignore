@@ -18,3 +18,10 @@ env/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Documents et sorties gardes en local (seuls le code, README, RESULTATS.md, EXPLICATIONS.md,
+# les modeles et les figures sans images de data/ sont publies)
+FICHE_SOUTENANCE.md
+resultats/evaluation.json
+resultats/evaluation.md
+resultats/historique_*.json

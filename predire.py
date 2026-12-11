@@ -3,7 +3,10 @@
 Utilisation:
     python predire.py photo.jpg
     python predire.py photo.jpg --details      (affiche aussi les probabilites)
-    python predire.py photo.jpg --tta          (moyenne sur 4 rotations de l'image)
+    python predire.py photo.jpg --sans-tta     (une seule passe, sans les 4 rotations)
+
+Par defaut, la TTA est active: moyenne des probabilites sur l'image tournee de 0, 90, 180
+et 270 degres. Sur le test principal elle donne 89,5 % de bonnes reponses contre 84,2 % sans.
 """
 
 import argparse
@@ -26,7 +29,7 @@ def probabilites_image(modele, image, tta=False):
     return calculer_probabilites(modele, tenseurs).mean(axis=0)
 
 
-def predire(image, modele, classes, seuil, tta=False):
+def predire(image, modele, classes, seuil, tta=True):
     """Fonction commune a predire.py et app.py: renvoie (message, {classe: probabilite})."""
     probabilites = probabilites_image(modele, image, tta)
     message = decider(probabilites, classes, seuil)
@@ -38,12 +41,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("photo", help="chemin de la photo (jpg, png...)")
     parser.add_argument("--details", action="store_true", help="affiche les probabilites des classes")
-    parser.add_argument("--tta", action="store_true", help="moyenne des predictions sur 4 rotations")
+    parser.add_argument("--sans-tta", dest="sans_tta", action="store_true",
+                        help="desactive la moyenne sur 4 rotations (plus rapide)")
     parser.add_argument("--modele", default=str(MODELE_PAR_DEFAUT))
     args = parser.parse_args()
 
     modele, classes, seuil = charger_modele(args.modele)
-    message, probabilites = predire(charger_image(args.photo), modele, classes, seuil, args.tta)
+    message, probabilites = predire(charger_image(args.photo), modele, classes, seuil, not args.sans_tta)
     print(message)
     if args.details:
         print(f"\nSeuil de confiance: {seuil:.2f}")
