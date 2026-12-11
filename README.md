@@ -15,11 +15,12 @@ Une photo de telephone en entree, la valeur du billet en sortie (`Billet de 500 
 `Billet de 2 000 F`, `Billet de 5 000 F`, `Billet de 10 000 F`), ou `Reprends la photo` si le modele
 n'est pas assez sur ou ne voit pas de billet.
 
-Tout tourne en local, sur CPU, sans connexion (aucun LLM, aucune API). Modele : MobileNetV3-Large
+Tout tourne en local, sur CPU, sans connexion ni API externe. Modele : MobileNetV3-Large
 pre-entraine sur ImageNet, adapte a 6 classes par transfert d'apprentissage.
 
 - Resultats chiffres : [RESULTATS.md](RESULTATS.md)
-- Explication des choix et du code : [EXPLICATIONS.md](EXPLICATIONS.md)
+
+Le code a été écrit avec l'assistance de Claude Code, comme autorisé lors de l'entretien. L'auteur peut expliquer chaque choix technique et chaque fichier.
 
 ## Installation
 
