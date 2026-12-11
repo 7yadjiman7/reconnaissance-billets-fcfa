@@ -1,5 +1,13 @@
 # Reconnaissance de billets FCFA (BCEAO)
 
+## Etat du projet
+
+- Chaine de donnees terminee : nettoyage, dedoublonnage, decoupage train/val/test, augmentation.
+- **Modele en cours d'entrainement sur Google Colab** (GPU) : le modele entraine (`modele/mobilenet_billets.pt`)
+  et `RESULTATS.md` seront ajoutes ensuite. D'ici la, `predire.py` ne peut pas encore etre lance.
+- Les figures qui montrent des images du jeu de donnees (planche d'augmentation, planche des erreurs) ne sont
+  pas publiees : images de sites tiers et photos personnelles. Elles sont decrites dans `RESULTATS.md`.
+
 Une photo de telephone en entree, la valeur du billet en sortie (`Billet de 500 F`, `Billet de 1 000 F`,
 `Billet de 2 000 F`, `Billet de 5 000 F`, `Billet de 10 000 F`), ou `Reprends la photo` si le modele
 n'est pas assez sur ou ne voit pas de billet.
@@ -15,6 +23,8 @@ pre-entraine sur ImageNet, adapte a 6 classes par transfert d'apprentissage.
 Python 3.10 ou plus recent.
 
 ```
+git clone https://github.com/7yadjiman7/reconnaissance-billets-fcfa.git
+cd reconnaissance-billets-fcfa
 python -m venv .venv
 .venv\Scripts\activate            (Windows)   ou   source .venv/bin/activate   (Linux, macOS)
 pip install -r requirements.txt

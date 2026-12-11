@@ -1,12 +1,20 @@
-# Donnees: images de sites tiers (droits d'auteur), non publiees
+# Donnees: images de sites tiers (droits d'auteur) et photos personnelles, jamais publiees
 data/*
 !data/sources.csv
 
-# Environnement Python
+# Figures qui montrent des images de data/ (vignettes de billets du web, photos personnelles):
+# gardees en local, decrites dans RESULTATS.md sans etre publiees
+resultats/exemples_augmentation.png
+resultats/erreurs*.png
+resultats/planche*.png
+
+# Archives pour Colab (images tierces et photos personnelles)
+*.zip
+
+# Environnements Python
 .venv/
+venv/
+env/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-
-# Archive pour Colab (images tierces et photos personnelles)
-*.zip
